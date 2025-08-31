@@ -1,7 +1,9 @@
 package com.storeaniket.store.controller;
 
+import com.storeaniket.store.dto.StoreVendorRequest;
 import com.storeaniket.store.model.StoreVendor;
 import com.storeaniket.store.service.StoreVendorService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,14 +29,18 @@ public class StoreVendorController {
         return storeVendorService.getAllStoreVendors();
     }
 
+
     @PostMapping("/create")
-    public String createStoreVendor(@RequestBody StoreVendor storeVendor) {
-        return storeVendorService.createStoreVendor(storeVendor);
+//    WHEN WE CREATE DTO WE HAVE TO WRITE DTO FILE NAME IN PARAMETER INSTEAD OF MODEL NAME
+//    public String createStoreVendor(@Valid @RequestBody StoreVendor storeVendor) {
+    public String createStoreVendor(@Valid @RequestBody StoreVendorRequest storeVendorRequest){
+        return storeVendorService.createStoreVendor(storeVendorRequest);
+
     }
 
     @PutMapping("/update")
-    public String updateStoreVendor(@RequestBody StoreVendor storeVendor) {
-        return  storeVendorService.updateStoreVendor(storeVendor);
+    public String updateStoreVendor(@Valid @RequestBody StoreVendorRequest storeVendorRequest) {
+        return  storeVendorService.updateStoreVendor(storeVendorRequest);
     }
 
     @DeleteMapping("/{vendorId}")
